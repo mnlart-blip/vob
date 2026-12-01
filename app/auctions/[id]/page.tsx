@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { supabase } from '@/components/supabase';
-import Navbar from '@/components/Navbar';
+
 import Link from 'next/link';
 
 export default function AuctionEventPage() {
@@ -100,7 +100,7 @@ export default function AuctionEventPage() {
   if (!auction) {
     return (
       <div className="min-h-screen bg-[#090807] text-amber-50/90">
-        <Navbar />
+        
         <div className="max-w-4xl mx-auto px-6 py-20 text-center">
           <h1 className="text-2xl font-serif text-white">Auction Event Not Found</h1>
           <Link href="/institutions" className="inline-block mt-4 text-xs font-mono text-amber-400 hover:underline">
@@ -113,7 +113,7 @@ export default function AuctionEventPage() {
 
   return (
     <div className="min-h-screen bg-[#090807] text-amber-50/90">
-      <Navbar />
+      
 
       <main className="max-w-7xl mx-auto px-6 py-12">
         <Link href="/institutions" className="text-xs font-mono text-neutral-400 hover:text-amber-400 transition-colors">

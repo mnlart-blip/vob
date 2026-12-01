@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/components/supabase';
-import Navbar from '@/components/Navbar';
+
 
 export default function PartnerStudio() {
   const [userProfile, setUserProfile] = useState<any>(null);
@@ -223,7 +223,7 @@ export default function PartnerStudio() {
 
   return (
     <div className="min-h-screen bg-[#090807] text-amber-50/90">
-      <Navbar />
+      
 
       <main className="max-w-5xl mx-auto px-6 py-12">
         {/* Header */}

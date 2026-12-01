@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Navbar from '@/components/Navbar';
+
 import { supabase } from '@/components/supabase';
 import { 
   Lock, Mail, ArrowRight, AlertCircle, Palette, Gem, Building2, 
@@ -136,7 +136,7 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-screen bg-[#090807] text-amber-50/90 flex flex-col items-center justify-center p-6">
-      <Navbar />
+      
 
       <div className="w-full max-w-xl bg-neutral-900/40 border border-amber-500/15 rounded-2xl p-8 backdrop-blur-md shadow-2xl relative overflow-hidden mt-16">
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />

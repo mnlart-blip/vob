@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Navbar from '@/components/Navbar';
+
 import {
   Building2,
   MapPin,
@@ -105,7 +105,7 @@ export default function OpportunitiesPage() {
 
   return (
     <main className="min-h-screen bg-[#090807] text-amber-50/90 p-6 pt-32 selection:bg-amber-500 selection:text-black">
-      <Navbar />
+      
 
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Header Banner */}

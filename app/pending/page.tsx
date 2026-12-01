@@ -1,13 +1,13 @@
 'use client';
 
-import Navbar from '@/components/Navbar';
+
 import { Clock, ShieldCheck, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
 export default function PendingPage() {
   return (
     <main className="min-h-screen bg-[#090807] text-amber-50/90 flex flex-col items-center justify-center p-6 pt-32 selection:bg-amber-500 selection:text-black">
-      <Navbar />
+      
 
       <div className="w-full max-w-lg bg-neutral-900/40 border border-amber-500/20 rounded-2xl p-8 backdrop-blur-md shadow-2xl text-center relative overflow-hidden">
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />

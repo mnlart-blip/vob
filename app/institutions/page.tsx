@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/components/supabase';
-import Navbar from '@/components/Navbar';
+
 import Link from 'next/link';
 
 export default function InstitutionsHub() {
@@ -50,7 +50,7 @@ export default function InstitutionsHub() {
 
   return (
     <div className="min-h-screen bg-[#090807] text-amber-50/90">
-      <Navbar />
+      
 
       <main className="max-w-7xl mx-auto px-6 py-12">
         {/* Header */}

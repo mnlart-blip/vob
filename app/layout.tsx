@@ -1,3 +1,4 @@
+import Navbar from '@/components/Navbar';
 import type { Metadata } from 'next';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
@@ -17,6 +18,7 @@ export default function RootLayout({
     <html lang="en" className="bg-[#090807]">
       <body className="bg-[#090807] text-amber-50/90 antialiased min-h-screen">
         <LanguageProvider>
+          <Navbar />
           {children}
           <CuratorAgent />
         </LanguageProvider>

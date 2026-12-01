@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function HomePage() {
@@ -101,7 +100,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#090807] text-amber-50/90 relative overflow-hidden">
-      <Navbar />
 
       {/* Subtle Ambient Gold Radial Glow */}
       <div

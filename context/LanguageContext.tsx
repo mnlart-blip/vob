@@ -1,7 +1,22 @@
 'use client';
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import en from '@/locales/en.json';
 
-type Language = 'en' | 'fr' | 'ar';
+// To add a language later: add it here, add a loader below, add locales/<code>.json
+export const LANGUAGES = [
+  { code: 'en', name: 'English', dir: 'ltr' },
+  { code: 'fr', name: 'Français', dir: 'ltr' },
+  { code: 'ar', name: 'العربية', dir: 'rtl' },
+] as const;
+
+export type Language = (typeof LANGUAGES)[number]['code'];
+type Dict = Record<string, string>;
+
+const loaders: Record<Language, () => Promise<{ default: Dict }>> = {
+  en: () => import('@/locales/en.json'),
+  fr: () => import('@/locales/fr.json'),
+  ar: () => import('@/locales/ar.json'),
+};
 
 interface LanguageContextType {
   lang: Language;
@@ -9,55 +24,33 @@ interface LanguageContextType {
   t: (key: string) => string;
 }
 
-const translations: Record<Language, Record<string, string>> = {
-  en: {
-    market: 'Market',
-    opportunities: 'Opportunities',
-    curator: 'AI Curator',
-    login: 'Sign In / Register',
-    explore: 'Explore Fine Arts',
-    heroSubtitle: 'Value of Brush — Curated Fine Arts Marketplace',
-  },
-  fr: {
-    market: 'Marché',
-    opportunities: 'Opportunités',
-    curator: 'Curateur IA',
-    login: 'Connexion / Inscription',
-    explore: 'Explorer les Beaux-Arts',
-    heroSubtitle: 'Value of Brush — Marché d’art contemporain et classique',
-  },
-  ar: {
-    market: 'السوق',
-    opportunities: 'الفرص',
-    curator: 'المنسق الذكي',
-    login: 'تسجيل الدخول / التسجيل',
-    explore: 'استكشف الفنون الجميلة',
-    heroSubtitle: 'قيمة الفرشاة — سوق الفنون الجميلة المختارة',
-  },
-};
-
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>('en');
+  const [dict, setDict] = useState<Dict>(en as Dict);
 
-  useEffect(() => {
-    const savedLang = localStorage.getItem('vob_lang') as Language;
-    if (savedLang && ['en', 'fr', 'ar'].includes(savedLang)) {
-      setLangState(savedLang);
-      document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
-    }
+  const apply = useCallback(async (code: Language) => {
+    const mod = await loaders[code]();
+    setDict(mod.default);
+    setLangState(code);
+    const meta = LANGUAGES.find((l) => l.code === code);
+    document.documentElement.lang = code;
+    document.documentElement.dir = meta?.dir ?? 'ltr';
   }, []);
 
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    localStorage.setItem('vob_lang', newLang);
-    document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+  useEffect(() => {
+    const saved = localStorage.getItem('vob_lang');
+    if (saved && saved in loaders) apply(saved as Language);
+  }, [apply]);
+
+  const setLang = (code: Language) => {
+    localStorage.setItem('vob_lang', code);
+    apply(code);
   };
 
-  const t = (key: string) => {
-    return translations[lang][key] || translations['en'][key] || key;
-  };
+  // Falls back to English, then to the key itself, so nothing ever shows blank
+  const t = (key: string) => dict[key] ?? (en as Dict)[key] ?? key;
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>
